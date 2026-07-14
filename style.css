@@ -41,12 +41,6 @@ body {
   letter-spacing: -0.035em;
 }
 
-.authors {
-  margin: 27px 0 8px;
-  color: var(--link);
-  font-size: 18px;
-}
-
 .paper-links {
   display: flex;
   justify-content: center;
@@ -163,10 +157,6 @@ footer {
 
   .paper-header h1 br {
     display: none;
-  }
-
-  .authors {
-    font-size: 16px;
   }
 
   .text-section,
