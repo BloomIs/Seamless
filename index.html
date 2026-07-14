@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seamless Sketch-Guided Image Inpainting via FBTA</title>
+    <meta
+      name="description"
+      content="Flow-based Background Trajectory Alignment for universal sketch-guided image inpainting."
+    >
+    <link rel="canonical" href="https://bloomis.github.io/Seamless/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Seamless Sketch-Guided Image Inpainting via FBTA">
+    <meta
+      property="og:description"
+      content="Training-free background trajectory alignment for universal sketch-guided image inpainting."
+    >
+    <meta property="og:url" content="https://bloomis.github.io/Seamless/">
+    <meta property="og:image" content="https://bloomis.github.io/Seamless/og.png">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="paper-header">
+        <h1>
+          Seamless Sketch-Guided Image Inpainting via
+          <br>Flow-based Background Trajectory Alignment
+        </h1>
+        <p class="authors">Anonymous Authors</p>
+
+        <nav class="paper-links" aria-label="Paper links">
+          <a href="#abstract">Paper</a>
+          <a href="#results">Results</a>
+          <span aria-label="Code coming soon">Code</span>
+          <span aria-label="Dataset coming soon">Dataset</span>
+          <span aria-label="BibTeX coming soon">BibTeX</span>
+        </nav>
+      </header>
+
+      <section class="text-section" id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Sketch-guided image inpainting enables explicit structural control over content synthesis. By leveraging
+          the strong prior of recent large-scale diffusion models, direct fine-tuning within controllable frameworks
+          significantly improves synthesis quality. However, such straightforward adaptation often causes background
+          regions to drift during sampling, leading to severe boundary discontinuities when the original background
+          is restored.
+        </p>
+        <p>
+          To address this, we propose <strong>Flow-based Background Trajectory Alignment (FBTA)</strong>, a
+          training-free, plug-and-play inference strategy designed to ensure visual consistency. FBTA anchors the
+          denoising trajectory by replacing predicted background latents with their forward-diffused counterparts at
+          each timestep. We further introduce <strong>FBTA-fast</strong>, which achieves comparable results with
+          negligible computational overhead, and <strong>UniSketch-60k</strong>, a dataset of 59,276 high-quality
+          image-text-sketch-mask quadruplets. Extensive experiments demonstrate state-of-the-art performance in
+          universal sketch-guided image inpainting.
+        </p>
+      </section>
+
+      <hr>
+
+      <section class="figure-section" id="results">
+        <h2>Qualitative Comparison</h2>
+        <p>
+          FBTA follows the input sketch while maintaining sharper details and more coherent boundaries than existing
+          sketch-guided and general image-editing methods.
+        </p>
+        <img
+          src="./paper-assets/benchmark-comparison.png"
+          alt="Comparison with existing sketch-guided and general image editing methods"
+        >
+      </section>
+
+      <section class="figure-section">
+        <h2>Method Overview</h2>
+        <p>
+          At every denoising step, FBTA aligns the predicted background with its forward-diffused trajectory,
+          preventing background drift and visible seams around the edited region.
+        </p>
+        <img
+          src="./paper-assets/fbta-framework.png"
+          alt="Flow-based Background Trajectory Alignment framework"
+        >
+      </section>
+
+      <section class="figure-section">
+        <h2>More Results</h2>
+        <p>
+          Our method generalizes across indoor scenes, landscapes, portraits, crowded images, typography, artistic
+          styles, and other diverse sketch-guided editing cases.
+        </p>
+        <img
+          class="portrait-figure"
+          src="./paper-assets/more-results.png"
+          alt="More selected sketch-guided image inpainting results"
+        >
+      </section>
+
+      <section class="figure-section">
+        <h2>Controllability</h2>
+        <p>
+          The sketch guidance weight provides smooth control over how strongly the generated content follows the
+          supplied structure.
+        </p>
+        <img
+          src="./paper-assets/sketch-guidance-ablation.png"
+          alt="Ablation study of the sketch guidance weight"
+        >
+      </section>
+
+      <footer>Flow-based Background Trajectory Alignment</footer>
+    </main>
+  </body>
+</html>
