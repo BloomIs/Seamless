@@ -1,6 +1,6 @@
-# Seamless
+# FUSE
 
-Project page for **Seamless Sketch-Guided Image Inpainting via Flow-based Background Trajectory Alignment**.
+Project page for **FUSE: Flow-aligned Universal Sketch Editor for DiT-based Generative Models**.
 
 Published with GitHub Pages at:
 
