@@ -129,11 +129,6 @@ hr {
   margin: 0 auto;
 }
 
-.figure-section img.comparison-figure {
-  width: min(110%, calc(100vw - 24px));
-  max-width: none;
-}
-
 .figure-section img.method-figure {
   width: 80%;
 }
