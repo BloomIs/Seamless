@@ -38,20 +38,23 @@
       <section class="text-section" id="abstract">
         <h2>Abstract</h2>
         <p>
-          Sketch-guided image inpainting enables explicit structural control over content synthesis. By leveraging
-          the strong prior of recent large-scale diffusion models, direct fine-tuning within controllable frameworks
-          significantly improves synthesis quality. However, such straightforward adaptation often causes background
-          regions to drift during sampling, leading to severe boundary discontinuities when the original background
-          is restored.
+          Hand-drawn sketches provide an intuitive interface for specifying the structure of missing or edited
+          regions in image inpainting. Recent Diffusion Transformer (DiT)-based generative models offer strong visual
+          priors, but their direct adaptation to sketch-guided inpainting still faces two practical challenges:
+          trajectory-level background drift can cause boundary discontinuities after compositing, while global sketch
+          guidance entangles edited and background regions.
         </p>
         <p>
-          To address this, we propose <strong>Flow-based Background Trajectory Alignment (FBTA)</strong>, a
-          training-free, plug-and-play inference strategy designed to ensure visual consistency. FBTA anchors the
-          denoising trajectory by replacing predicted background latents with their forward-diffused counterparts at
-          each timestep. We further introduce <strong>FBTA-fast</strong>, which achieves comparable results with
-          negligible computational overhead, and <strong>UniSketch-60k</strong>, a dataset of 59,276 high-quality
-          image-text-sketch-mask quadruplets. Extensive experiments demonstrate state-of-the-art performance in
-          universal sketch-guided image inpainting.
+          To address these issues, we introduce <strong>FUSE (Flow-aligned Universal Sketch Editor)</strong>, a
+          flow-aligned sketch-guided inpainting framework with two inference-time strategies. At its core,
+          <strong>Flow-based Background Trajectory Alignment (FBTA)</strong> aligns background latents with their
+          forward-diffused counterparts during sampling, mitigating trajectory-induced boundary artifacts. We further
+          incorporate <strong>Region-aware Sketch Control (RASC)</strong>, a lightweight strategy that decouples
+          sketch guidance strength between edited and background regions. To support training and evaluation, we
+          construct <strong>UniSketch-60k</strong>, a dataset of 59,276 image-text-sketch-mask quadruplets across
+          diverse categories and sketch styles. Experiments on Flux and Z-Image backbones, together with real
+          hand-drawn editing cases, show that FUSE improves background consistency, sketch faithfulness, and
+          practical controllability.
         </p>
       </section>
 
@@ -64,7 +67,7 @@
           sketch-guided and general image-editing methods.
         </p>
         <img
-          src="./paper-assets/benchmark-comparison.png"
+          src="./paper-assets/1.png"
           alt="Comparison with existing sketch-guided and general image editing methods"
         >
       </section>
@@ -76,7 +79,7 @@
           preventing background drift and visible seams around the edited region.
         </p>
         <img
-          src="./paper-assets/fbta-framework.png"
+          src="./paper-assets/2.png"
           alt="Flow-based Background Trajectory Alignment framework"
         >
       </section>
@@ -101,7 +104,7 @@
           supplied structure.
         </p>
         <img
-          src="./paper-assets/sketch-guidance-ablation.png"
+          src="./paper-assets/3.png"
           alt="Ablation study of the sketch guidance weight"
         >
       </section>
