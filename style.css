@@ -77,6 +77,13 @@ body {
   padding: 44px 0;
 }
 
+.abstract-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 34px;
+}
+
 h2 {
   margin: 0 0 22px;
   text-align: center;
